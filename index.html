@@ -51,6 +51,13 @@
 #ska-kit .track.run div{animation:skaFill 1.2s cubic-bezier(.2,.8,.2,1) both}
 }
 @media(prefers-reduced-motion:reduce){#ska-kit a{transition:none;transform:none!important}}
+#ska-kit .profiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+#ska-kit .profiles a{text-align:center;padding:16px 0;border:1px solid var(--line);border-radius:12px;font-size:13px}
+#ska-kit .profiles strong{font-size:clamp(23px,2.6vw,32px);margin:6px 0 0}
+#ska-kit .profiles small{display:block;color:#645f69;font-weight:400;margin-top:6px;font-size:12px}
+#ska-kit .twitch>div:first-child{background:linear-gradient(120deg,#6222b2,#8141de)}
+@media(max-width:920px){#ska-kit .profiles{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:450px){#ska-kit .profiles{grid-template-columns:1fr 1fr}}
 </style>
 <div id="ska-kit">
 <div class="lead"><div>
@@ -59,6 +66,15 @@
 <p>I’m a gaming and IRL creator with Ghost Gaming and a partner on Twitch, YouTube and Kick. I bring my community along for multiplayer chaos, PC builds and a look at the gear I use.</p>
 <div class="actions"><a class="cta" href="mailto:contact@skavstheworld.com?subject=Partnership%20Inquiry">Let’s collaborate ↗</a><a target="_blank" rel="noopener" href="https://www.twitch.tv/skavstheworld">Watch live ↗</a></div>
 </div><div class="art"><img alt="Ska" src="https://pbs.twimg.com/profile_images/1868419846746054656/q5WTTjno_400x400.jpg"><a href="https://ghostgaming.com/">GHOST SKA ↗</a></div></div>
+<section>
+<div class="tag">Social channels</div><h2>Follow Ska</h2>
+<div class="profiles"><a href="https://www.tiktok.com/@skavstheworld">TikTok ↗<strong>45.2K</strong>followers<small>Dec 28, 2026</small></a><a href="https://www.twitch.tv/skavstheworld">Twitch ↗<strong>15.3K</strong>followers<small>Dec 28, 2026</small></a><a href="https://www.instagram.com/skavstheworld/">Instagram ↗<strong>12.2K</strong>followers<small>Dec 28, 2026</small></a><a href="https://www.youtube.com/@SKAvsTheWorld">YouTube ↗<strong>6,130</strong>subscribers<small>Dec 28, 2026</small></a><a href="https://x.com/skavstheworld">X ↗<strong>1,835</strong>followers<small>Dec 28, 2026</small></a><a href="https://kick.com/skavstheworld">Kick ↗<strong>323</strong>followers<small>Dec 28, 2026</small></a></div>
+</section>
+<section>
+<div class="tag">Twitch Analytics &nbsp; / &nbsp; 30 days</div>
+<h2>Nov 25 – Dec 24, 2026</h2>
+<div class="numbers twitch"><div><strong>11,509</strong>Unique viewers</div><div><strong>103</strong>Average viewers</div><div><strong>8,118</strong>Hours watched</div><div><strong>450</strong>Unique chatters</div></div>
+</section>
 <section>
 <div class="tag">YouTube Analytics &nbsp; / &nbsp; 30 days</div>
 <h2>Nov 25 – Dec 24, 2026</h2>
@@ -99,7 +115,7 @@ kit.querySelectorAll('.numbers strong,.track').forEach(e=>io.observe(e))
 <script>
 if(window.parent!==window){
  const root=document.getElementById('ska-kit');
- const resize=()=>parent.postMessage({skaKitHeight:Math.ceil(root.getBoundingClientRect().height)+2},'https://skavstheworld.com');
+ const resize=()=>parent.postMessage({skaKitHeight:Math.ceil(root.getBoundingClientRect().height)+2},'*');
  new ResizeObserver(resize).observe(root);
  window.addEventListener('load',resize);
 }
