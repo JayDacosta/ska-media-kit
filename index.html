@@ -58,6 +58,8 @@
 #ska-kit .twitch>div:first-child{background:linear-gradient(120deg,#6222b2,#8141de)}
 @media(max-width:920px){#ska-kit .profiles{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:450px){#ska-kit .profiles{grid-template-columns:1fr 1fr}}
+#ska-kit.narrow .profiles{grid-template-columns:1fr 1fr}
+#ska-kit .pair>*,#ska-kit .lead>*{min-width:0}
 </style>
 <div id="ska-kit">
 <div class="lead"><div>
@@ -115,6 +117,14 @@ kit.querySelectorAll('.numbers strong,.track').forEach(e=>io.observe(e))
 <script>
 if(window.parent!==window){
  const root=document.getElementById('ska-kit');
+ window.addEventListener('message',e=>{
+   if(e.source!==parent||!['https://skavstheworld.com','https://www.skavstheworld.com','https://skavstheworld-shop.fourthwall.com'].includes(e.origin))return;
+   const w=e.data?.skaWidth;
+   if(Number.isInteger(w)&&w>=250&&w<16000){
+     document.body.style.width='min(100%,'+w+'px)';
+     root.classList.toggle('narrow',w<=450);
+   }
+ });
  const resize=()=>parent.postMessage({skaKitHeight:Math.ceil(root.getBoundingClientRect().height)+2},'*');
  new ResizeObserver(resize).observe(root);
  window.addEventListener('load',resize);
