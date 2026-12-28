@@ -18,9 +18,6 @@
 #ska-kit .actions,#ska-kit .connect,#ska-kit .brands{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:22px;align-items:center}
 #ska-kit .cta{background:var(--p);color:white!important;padding:12px 18px;border-radius:9px}
 #ska-kit section{margin:40px 0 0;padding:30px 0 0;border-top:1px solid var(--line)}
-#ska-kit .numbers{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 30px;gap:10px}
-#ska-kit .numbers>div{padding:22px 4px;text-align:center;background:#faf8fa;border-radius:14px;font-size:14px;font-weight:600}
-#ska-kit .numbers>div:first-child{background:linear-gradient(120deg,#b80a46,#db1554);color:white}
 #ska-kit strong{display:block;font-size:clamp(26px,3.6vw,42px);line-height:1.25;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 #ska-kit .pair{grid-template-columns:1fr 1fr;align-items:start;gap:5%}
 #ska-kit .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;text-align:left}
@@ -51,14 +48,62 @@
 #ska-kit .track.run div{animation:skaFill 1.2s cubic-bezier(.2,.8,.2,1) both}
 }
 @media(prefers-reduced-motion:reduce){#ska-kit a{transition:none;transform:none!important}}
-#ska-kit .profiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
-#ska-kit .profiles a{text-align:center;padding:16px 0;border:1px solid var(--line);border-radius:12px;font-size:13px}
-#ska-kit .profiles strong{font-size:clamp(23px,2.6vw,32px);margin:6px 0 0}
-#ska-kit .profiles small{display:block;color:#645f69;font-weight:400;margin-top:6px;font-size:12px}
-#ska-kit .twitch>div:first-child{background:linear-gradient(120deg,#6222b2,#8141de)}
-@media(max-width:920px){#ska-kit .profiles{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:450px){#ska-kit .profiles{grid-template-columns:1fr 1fr}}
-#ska-kit.narrow .profiles{grid-template-columns:1fr 1fr}
+#ska-kit section{margin-top:31px;padding-top:25px}
+#ska-kit h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+#ska-kit small{display:inline-block;font-size:13px;color:#64616a;line-height:1.5}
+#ska-kit .focus,#ska-kit .cards>div,#ska-kit .following a{border:1px solid var(--line);border-radius:14px;padding:21px}
+#ska-kit .focus{text-align:center;background:radial-gradient(ellipse at top,#fff2f6,transparent 70%);padding:25px 16px}
+#ska-kit .count{color:#ed205f;font-size:clamp(56px,7vw,76px);line-height:1.06}
+#ska-kit .focus h3{font-size:19px;margin:5px 0}
+#ska-kit .platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:640px;margin:20px auto 0}
+#ska-kit button{font:bold 14px Arial;background:#7131cc;color:white;min-height:42px;border:none;border-radius:8px;cursor:pointer;transition:transform .2s}
+#ska-kit button:nth-child(2){background:#d00b23}
+#ska-kit button:nth-child(3){background:#57f82c;color:#141618}
+#ska-kit button:nth-child(4){background:#18181b}
+#ska-kit button span{margin-left:6px}
+#ska-kit button[aria-expanded=true]{outline:2px solid #28212d;outline-offset:3px}
+#ska-kit .panel{font-size:13px;margin-top:22px}
+#ska-kit .numbers,#ska-kit .following,#ska-kit .cards{display:grid;gap:12px;margin:17px 0 10px}
+#ska-kit .numbers{grid-template-columns:repeat(auto-fit,minmax(min(130px,46%),1fr));font-size:13px}
+#ska-kit .numbers>div{padding:14px 2px;background:#faf8fa;border-radius:10px}
+#ska-kit .following{grid-template-columns:repeat(3,1fr)}
+#ska-kit .following a{padding:17px 3px;text-align:center;font-size:13px;color:#625e69;font-weight:500}
+#ska-kit .following strong,#ska-kit .numbers strong{color:#1c1922;font-size:clamp(24px,3vw,34px);margin-bottom:3px}
+#ska-kit .following a:hover strong,#ska-kit .age strong{color:var(--p)}
+#ska-kit .cards{grid-template-columns:1fr 1fr;text-align:left}
+#ska-kit .cards>div{min-width:0}
+#ska-kit .track{margin-bottom:12px}
+#ska-kit .age{grid-column:1/-1;font-size:14px}
+#ska-kit .age strong{display:inline;font-size:24px}
+#ska-kit .agebars{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-top:18px;font-size:13px}
+#ska-kit .stick{height:120px;display:flex;align-items:end;background:#f7f5f7;border-radius:7px;margin:6px auto;max-width:46px;overflow:hidden}
+#ska-kit .stick i{width:100%;display:block;background:#f52d69;transform-origin:bottom;border-radius:6px 6px 0 0}
+@keyframes skaUp{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:no-preference){
+#ska-kit button:hover{transform:translateY(-2px)}
+#ska-kit .panel:not([hidden]){animation:skaRise .3s both}
+#ska-kit .agebars.run i{animation:skaUp 1s ease-out both}
+}
+@media(max-width:720px){
+#ska-kit .cards{grid-template-columns:1fr}
+#ska-kit .following,#ska-kit .platforms{grid-template-columns:repeat(2,1fr);gap:8px}
+#ska-kit .agebars{font-size:clamp(10px,2.8vw,12px)}
+#ska-kit .cards>div{padding:15px 10px}
+#ska-kit .focus h3{font-size:17px}
+#ska-kit .following a{font-size:12px}
+#ska-kit .numbers{grid-template-columns:1fr 1fr}
+#ska-kit .numbers>div:only-child{grid-column:1/-1}
+}
+#ska-kit .duo{display:flex;justify-content:center;margin:0 auto 15px;font-weight:700;font-size:14px}
+#ska-kit .duo>div{width:42%;max-width:200px}
+#ska-kit .duo>div+div{border-left:1px solid #e6d7dd}
+#ska-kit .duo strong{font-size:clamp(48px,6vw,64px)}
+#ska-kit .toggle{display:flex;gap:4px;justify-content:center;background:#f6f4f6;padding:4px;border-radius:12px;width:fit-content;margin:15px 0}
+#ska-kit .toggle button{padding:0 16px;min-height:36px;background:transparent;color:#5f5d68}
+#ska-kit .toggle button[aria-pressed=true]{background:var(--p);color:white}
+#ska-kit #tt-demo .agebars{grid-template-columns:repeat(6,1fr)}
+@media(max-width:720px){#ska-kit .toggle{margin:14px auto}}
+
 #ska-kit .pair>*,#ska-kit .lead>*{min-width:0}
 </style>
 <div id="ska-kit">
@@ -68,51 +113,72 @@
 <p>I’m a gaming and IRL creator with Ghost Gaming and a partner on Twitch, YouTube and Kick. I bring my community along for multiplayer chaos, PC builds and a look at the gear I use.</p>
 <div class="actions"><a class="cta" href="mailto:contact@skavstheworld.com?subject=Partnership%20Inquiry">Let’s collaborate ↗</a><a target="_blank" rel="noopener" href="https://www.twitch.tv/skavstheworld">Watch live ↗</a></div>
 </div><div class="art"><img alt="Ska" src="https://pbs.twimg.com/profile_images/1868419846746054656/q5WTTjno_400x400.jpg"><a href="https://ghostgaming.com/">GHOST SKA ↗</a></div></div>
-<section>
-<div class="tag">Social channels</div><h2>Follow Ska</h2>
-<div class="profiles"><a href="https://www.tiktok.com/@skavstheworld">TikTok ↗<strong>45.2K</strong>followers<small>Dec 28, 2026</small></a><a href="https://www.twitch.tv/skavstheworld">Twitch ↗<strong>15.3K</strong>followers<small>Dec 28, 2026</small></a><a href="https://www.instagram.com/skavstheworld/">Instagram ↗<strong>12.2K</strong>followers<small>Dec 28, 2026</small></a><a href="https://www.youtube.com/@SKAvsTheWorld">YouTube ↗<strong>6,130</strong>subscribers<small>Dec 28, 2026</small></a><a href="https://x.com/skavstheworld">X ↗<strong>1,835</strong>followers<small>Dec 28, 2026</small></a><a href="https://kick.com/skavstheworld">Kick ↗<strong>323</strong>followers<small>Dec 28, 2026</small></a></div>
-</section>
-<section>
-<div class="tag">Twitch Analytics &nbsp; / &nbsp; 30 days</div>
-<h2>Nov 25 – Dec 24, 2026</h2>
-<div class="numbers twitch"><div><strong>11,509</strong>Unique viewers</div><div><strong>103</strong>Average viewers</div><div><strong>8,118</strong>Hours watched</div><div><strong>450</strong>Unique chatters</div></div>
-</section>
-<section>
-<div class="tag">YouTube Analytics &nbsp; / &nbsp; 30 days</div>
-<h2>Nov 25 – Dec 24, 2026</h2>
-<div class="numbers"><div><strong>326,204</strong>Views</div><div><strong>4,793</strong>Hours watched</div><div><strong>+625</strong>Net subscribers</div><div><strong>46,871</strong>Livestream views</div></div>
-<div class="pair"><div><h3>Shorts and livestreams</h3><div class="row">Share of views from Shorts<b>84.7%</b></div><div class="track"><div style="width:84.695%"></div></div><div class="row">Share of watch time from livestreams<b>61.5%</b></div><div class="track"><div style="width:61.546%"></div></div>
-<p class="note">Livestream views are included in total views. Net subscribers are gains minus losses.</p></div>
-<div><h3>Share of views by country</h3><div class="row">United States<b>50.4%</b></div><div class="track"><div style="width:50.383%"></div></div><div class="row">United Kingdom<b>6.9%</b></div><div class="track"><div style="width:6.935%"></div></div><div class="row">Canada<b>4.1%</b></div><div class="track"><div style="width:4.074%"></div></div></div></div>
-<p class="note"><b>62.8%</b> of the YouTube audience with reported age was 18–34.</p>
+
+<section><div class="tag">Live audience</div><h2>Multiplatform viewership</h2>
+<div class="focus"><div class="duo"><div><strong class="count">103</strong>Twitch</div>
+<div><strong class="count">25</strong>TikTok LIVE</div></div><h3>Average concurrent viewers</h3>
+<small>Nov 25, 2026 – Dec 24, 2026 · Platform averages during each channel’s live hours</small>
+<div class="platforms"><button type="button" aria-expanded="false" aria-controls="panel-Twitch">Twitch<span aria-hidden="true">＋</span></button><button type="button" aria-expanded="false" aria-controls="panel-YouTube">YouTube<span aria-hidden="true">＋</span></button><button type="button" aria-expanded="false" aria-controls="panel-Kick">Kick<span aria-hidden="true">＋</span></button><button type="button" aria-expanded="false" aria-controls="panel-TikTok">TikTok<span aria-hidden="true">＋</span></button></div><div id="panel-Twitch" class="panel" hidden><div class="numbers"><div><strong>106</strong>Average viewers</div><div><strong>163</strong>Peak viewers</div><div><strong>9,301</strong>Hours watched</div><div><strong>87</strong>Hours live</div></div><small>TwitchTracker · 30 days as reported Dec 28, 2026</small><br><small>Twitch Analytics · Nov 25, 2026 – Dec 24, 2026 · 103 average viewers · 11,509 unique viewers · 450 unique chatters</small> · <a href="https://www.twitch.tv/skavstheworld">Open Twitch ↗</a></div><div id="panel-YouTube" class="panel" hidden><div class="numbers"><div><strong>326,204</strong>Channel views</div><div><strong>46,871</strong>Livestream views</div><div><strong>4,793</strong>Hours watched</div><div><strong>+625</strong>Net subscribers</div></div><small>Nov 25, 2026 – Dec 24, 2026</small> · <a href="https://www.youtube.com/@SKAvsTheWorld">Open YouTube ↗</a></div><div id="panel-Kick" class="panel" hidden><div class="numbers"><div><strong>323</strong>Followers</div></div><small>Dec 28, 2026</small> · <a href="https://kick.com/skavstheworld">Open Kick ↗</a></div><div id="panel-TikTok" class="panel" hidden><div class="numbers"><div><strong>25</strong>Average viewers</div><div><strong>221</strong>Peak viewers</div><div><strong>52,027</strong>LIVE views</div><div><strong>481.7K</strong>LIVE likes</div></div><small>TikTok LIVE Center · Nov 25, 2026 – Dec 24, 2026 · Average estimated from daily CCV weighted by live duration</small> · <a href="https://www.tiktok.com/@skavstheworld">Open TikTok ↗</a></div></div></section>
+<section><div class="tag">Creator reach</div><h2>Social following</h2>
+<div class="following"><a href="https://www.twitch.tv/skavstheworld"><strong>15,335</strong>Twitch followers</a><a href="https://www.tiktok.com/@skavstheworld"><strong>45.2K</strong>TikTok followers</a><a href="https://www.youtube.com/@SKAvsTheWorld"><strong>6,130</strong>YouTube subscribers</a><a href="https://www.instagram.com/skavstheworld"><strong>12.2K</strong>Instagram followers</a><a href="https://kick.com/skavstheworld"><strong>323</strong>Kick followers</a><a href="https://x.com/skavstheworld"><strong>1,835</strong>X followers</a></div><small>Profile counts · Dec 28, 2026</small></section>
+<section><div class="tag">Audience insights</div><h2>Viewer demographics</h2>
+<div class="toggle"><button aria-pressed="true" aria-controls="yt-demo">YouTube</button><button aria-pressed="false" aria-controls="tt-demo">TikTok LIVE</button></div>
+<div id="yt-demo"><small>YouTube Analytics · Nov 25, 2026 – Dec 24, 2026</small>
+<div class="cards"><div><h3>Views by country</h3><div class="row">United States<b>50.4%</b></div><div class="track"><div style="width:50.4%"></div></div><div class="row">United Kingdom<b>6.9%</b></div><div class="track"><div style="width:6.9%"></div></div><div class="row">Canada<b>4.1%</b></div><div class="track"><div style="width:4.1%"></div></div><div class="row">Germany<b>3.1%</b></div><div class="track"><div style="width:3.1%"></div></div><div class="row">India<b>2.8%</b></div><div class="track"><div style="width:2.8%"></div></div></div>
+<div><h3>Gender</h3><div class="row">Women<b>16.8%</b></div><div class="track"><div style="width:16.8%"></div></div><div class="row">Men<b>82.3%</b></div><div class="track"><div style="width:82.3%"></div></div><div class="row">User-specified<b>0.8%</b></div><div class="track"><div style="width:0.8%"></div></div></div>
+<div class="age"><h3>Age distribution</h3><strong>62.8%</strong> of viewers with reported ages are 18–34
+<div class="agebars"><div><b>6%</b><div class="stick"><i style="height:12.0%"></i></div>13–17</div><div><b>16.2%</b><div class="stick"><i style="height:32.4%"></i></div>18–24</div><div><b>46.6%</b><div class="stick"><i style="height:93.2%"></i></div>25–34</div><div><b>21%</b><div class="stick"><i style="height:42.0%"></i></div>35–44</div><div><b>7%</b><div class="stick"><i style="height:14.0%"></i></div>45–54</div><div><b>1.9%</b><div class="stick"><i style="height:3.8%"></i></div>55–64</div><div><b>1.2%</b><div class="stick"><i style="height:2.4%"></i></div>65+</div></div></div></div></div>
+<div id="tt-demo" hidden><small>TikTok LIVE Center · Nov 25, 2026 – Dec 24, 2026</small>
+<div class="cards"><div><h3>Viewers by country</h3><div class="row">United States<b>59.0%</b></div><div class="track"><div style="width:59%"></div></div><div class="row">Other<b>25.0%</b></div><div class="track"><div style="width:25%"></div></div><div class="row">Canada<b>11.0%</b></div><div class="track"><div style="width:11%"></div></div><div class="row">Australia<b>3.0%</b></div><div class="track"><div style="width:3%"></div></div><div class="row">United Kingdom<b>2.0%</b></div><div class="track"><div style="width:2%"></div></div></div>
+<div><h3>Gender</h3><div class="row">Women<b>36.0%</b></div><div class="track"><div style="width:36%"></div></div><div class="row">Men<b>64.0%</b></div><div class="track"><div style="width:64%"></div></div></div>
+<div class="age"><h3>Age distribution</h3><strong>62.0%</strong> of viewers with reported ages are 18–34
+<div class="agebars"><div><b>0%</b><div class="stick"><i style="height:0.0%"></i></div>13–17</div><div><b>15%</b><div class="stick"><i style="height:30.0%"></i></div>18–24</div><div><b>47%</b><div class="stick"><i style="height:94.0%"></i></div>25–34</div><div><b>24%</b><div class="stick"><i style="height:48.0%"></i></div>35–44</div><div><b>8%</b><div class="stick"><i style="height:16.0%"></i></div>45–54</div><div><b>6%</b><div class="stick"><i style="height:12.0%"></i></div>55+</div></div></div></div></div>
 </section>
 <section><div class="tag">Selected collaborations</div><h2>Brands &amp; events</h2><div class="brands"><span><img src="https://www.google.com/s2/favicons?domain=scufgaming.com&sz=128" alt="" loading="lazy" onerror="this.hidden=true">SCUF</span><span><img src="https://www.google.com/s2/favicons?domain=razer.com&sz=128" alt="" loading="lazy" onerror="this.hidden=true">Razer</span><span><img src="https://www.google.com/s2/favicons?domain=gamersoutreach.org&sz=128" alt="" loading="lazy" onerror="this.hidden=true">Gamers Outreach</span><span><img src="https://www.google.com/s2/favicons?domain=ibuypower.com&sz=128" alt="" loading="lazy" onerror="this.hidden=true">iBUYPOWER</span><span><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIFPEE3bLWakxu-vpJvZUxPRisT47jQcY_tVhodbPd1Q&s=10" alt="" loading="lazy" onerror="this.hidden=true">CALL OF DUTY NEXT</span><span><img src="https://www.google.com/s2/favicons?domain=advanced.gg&sz=128" alt="" loading="lazy" onerror="this.hidden=true">ADVANCED</span><span><img src="https://www.google.com/s2/favicons?domain=eklipse.gg&sz=128" alt="" loading="lazy" onerror="this.hidden=true">Eklipse.gg</span></div></section>
 <section class="pair"><div><div class="tag">Partnerships</div><h2>Work with Ska</h2><br>
 <p>Have a new piece of gear? Let’s put it to work in a setup tour or a live PC build where viewers can ask questions.</p>
 <div class="extra"><br><p>I also team up with other creators for multiplayer streams and host community events. If you’re planning a launch, send me your goals and dates.</p></div>
 <a class="contact" href="mailto:contact@skavstheworld.com">contact@skavstheworld.com</a>
-<div class="connect"><a href="https://www.twitch.tv/skavstheworld">Twitch ↗</a><a href="https://kick.com/skavstheworld">Kick ↗</a><a href="https://www.youtube.com/@SKAvsTheWorld">YouTube ↗</a><a href="https://www.tiktok.com/@skavstheworld">TikTok ↗</a><a href="https://www.instagram.com/skavstheworld/">Instagram ↗</a><a href="https://x.com/skavstheworld">X ↗</a><a href="https://discord.gg/skavstheworld">Discord ↗</a></div></div>
+<div class="connect"><a href="https://www.twitch.tv/skavstheworld">Twitch ↗</a><a href="https://www.youtube.com/@SKAvsTheWorld">YouTube ↗</a><a href="https://kick.com/skavstheworld">Kick ↗</a><a href="https://www.tiktok.com/@skavstheworld">TikTok ↗</a><a href="https://www.instagram.com/skavstheworld">Instagram ↗</a><a href="https://x.com/skavstheworld">X ↗</a><a href="https://discord.gg/skavstheworld">Discord ↗</a></div></div>
 <div style="text-align:center"><iframe class="reel" loading="lazy" title="Featured Instagram Reel by Ska" src="https://www.instagram.com/reel/DblA52jhARp/embed/" allowfullscreen></iframe><br><a href="https://www.instagram.com/reel/DblA52jhARp/">Watch the Reel on Instagram ↗</a></div></section>
 </div>
-<script>
-(()=>{
-const kit=document.getElementById('ska-kit');
-if(!kit||!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const io=new IntersectionObserver(entries=>entries.forEach(({target:e,isIntersecting})=>{
-if(!isIntersecting)return;
-io.unobserve(e);
-if(e.classList.contains('track')){e.classList.add('run');return}
-const final=e.textContent,n=Number(final.replaceAll(',','')),start=performance.now();
-e.setAttribute('aria-label',final);
-function tick(now){
-const t=Math.min(1,Math.max(0,(now-start)/1300));
-e.textContent=t===1?final:(final.startsWith('+')?'+':'')+Math.round(n*(1-(1-t)**3)).toLocaleString('en-US');
-if(t<1)requestAnimationFrame(tick)
-}
-requestAnimationFrame(tick)
-}),{threshold:.25});
-kit.querySelectorAll('.numbers strong,.track').forEach(e=>io.observe(e))
+<script>(()=>{
+ const kit=document.querySelector('#ska-kit');
+ const buttons=kit.querySelectorAll('.platforms button');
+ for(const btn of buttons)btn.addEventListener('click',()=>{
+   const open=btn.getAttribute('aria-expanded')==='false';
+   for(const b of buttons){
+     const on=b===btn&&open;
+     b.setAttribute('aria-expanded',String(on));
+     b.querySelector('span').textContent=on?'−':'＋';
+     document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+   }
+ });
+ if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const io=new IntersectionObserver(entries=>entries.forEach(({target:e,isIntersecting})=>{
+   if(!isIntersecting)return;
+   io.unobserve(e);
+   if(e.tagName!=='STRONG'){e.classList.add('run');return}
+   const final=e.textContent,n=parseFloat(final.replaceAll(',','')),start=performance.now();
+   if(!Number.isFinite(n))return;
+   e.setAttribute('aria-label',final);
+   function tick(now){
+     const t=Math.min(1,Math.max(0,(now-start)/1300));
+     e.textContent=t===1?final:(final.startsWith('+')?'+':'')+(n*(1-(1-t)**3)).toLocaleString('en-US',{maximumFractionDigits:final.includes('.')?1:0})+(final.endsWith('K')?'K':'');
+     if(t<1)requestAnimationFrame(tick)
+   }
+   requestAnimationFrame(tick)
+ }),{threshold:.2});
+ kit.querySelectorAll('.count,.following strong,.numbers strong,.track,.agebars').forEach(e=>io.observe(e))
 })();
+for(const btn of document.querySelectorAll('#ska-kit .toggle button')){
+ btn.onclick=()=>{
+   for(const b of btn.parentElement.children){
+     b.setAttribute('aria-pressed',String(b===btn));
+     document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn;
+   }
+ };
+}
 </script>
 <script>
 if(window.parent!==window){
